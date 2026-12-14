@@ -299,8 +299,8 @@ function App() {
 
         <p>Have an idea? We'd love to hear about it.</p>
 
-        <a href="mailto:hello@example.com" className="primary-button">
-          Get in touch <ArrowUpRight size={18} />
+        <a href="mailto:s.saipushkal@gmail.com">
+        s.saipushkal@gmail.com
         </a>
 
         <span className="contact-note">
