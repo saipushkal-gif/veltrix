@@ -827,3 +827,101 @@ main {
     gap: 8px;
   }
 }
+
+/* VELTRIX — Two-column portfolio */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.project-grid .project-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-grid .project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
+.project-grid .project-preview {
+  padding: 20px;
+}
+
+.project-grid .restaurant-preview {
+  min-height: 300px;
+}
+
+.project-grid .project-info {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 25px;
+}
+
+.project-grid .project-details {
+  width: 100%;
+}
+
+.project-grid .project-category {
+  margin-top: 25px;
+  white-space: normal;
+}
+
+.cafe-project-preview {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    #60432f,
+    #211812 70%
+  ) !important;
+}
+
+.cafe-preview {
+  min-height: 300px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f5e7d3;
+  overflow: hidden;
+}
+
+.cafe-preview > span {
+  color: #d8b78f;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.cafe-preview h3 {
+  margin-top: 25px;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.cafe-preview p {
+  margin-top: 23px;
+  color: #c8aa8b;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.cafe-decoration {
+  margin-top: 22px;
+  color: #d8b78f;
+  opacity: 0.8;
+}
+
+@media (max-width: 850px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}

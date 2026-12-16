@@ -171,6 +171,7 @@ function App() {
         </div>
       </section>
 
+      
       {/* PORTFOLIO */}
       <section className="work-section section" id="work">
         <div className="section-heading">
@@ -180,85 +181,144 @@ function App() {
           </div>
 
           <p>
-            Exploring possibilities and creating digital experiences
-            that bring ideas to life.
+            A collection of digital concepts and experiences
+            built with creativity and technology.
           </p>
         </div>
 
-        <div className="project-card">
-          <div className="project-preview">
-            <div className="project-browser">
-              <div className="browser-dots">
-                <i></i>
-                <i></i>
-                <i></i>
+        <div className="project-grid">
+
+          {/* PROJECT 01 */}
+          <article className="project-card">
+            <div className="project-preview">
+              <div className="project-browser">
+                <div className="browser-dots">
+                  <i></i><i></i><i></i>
+                </div>
+                <span>DECCAN BITES — LIVE DEMO</span>
               </div>
 
-              <span>DECCAN BITES — LIVE DEMO</span>
+              <div className="restaurant-preview">
+                <span className="restaurant-tag">
+                  A TASTE OF THE DECCAN
+                </span>
+
+                <h3>
+                  Flavours that
+                  <br />
+                  feel like home.
+                </h3>
+
+                <p>FOOD • FAMILY • TRADITION</p>
+
+                <a
+                  href="https://deccan-bites.s-saipushkal.workers.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="restaurant-button"
+                >
+                  EXPLORE WEBSITE <ExternalLink size={14} />
+                </a>
+              </div>
             </div>
 
-            <div className="restaurant-preview">
-              <span className="restaurant-tag">
-                A TASTE OF THE DECCAN
-              </span>
+            <div className="project-info">
+              <div className="project-details">
+                <span className="section-label">
+                  01 / RESTAURANT WEBSITE
+                </span>
 
-              <h3>
-                Flavours that
-                <br />
-                feel like home.
-              </h3>
+                <h3>Deccan Bites</h3>
 
-              <p>FOOD • FAMILY • TRADITION</p>
+                <p>
+                  A fictional restaurant website concept inspired by
+                  Hyderabad's rich food culture. A modern digital
+                  experience celebrating traditional flavours.
+                </p>
 
-              <a
-                href="https://deccan-bites.s-saipushkal.workers.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="restaurant-button"
-              >
-                EXPLORE WEBSITE <ExternalLink size={14} />
-              </a>
-            </div>
-          </div>
+                <div className="project-tech">
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Responsive Design</span>
+                  <span>CSS</span>
+                </div>
 
-          <div className="project-info">
-            <div className="project-details">
-              <span className="section-label">
-                01 / FEATURED PROJECT
-              </span>
-
-              <h3>Deccan Bites</h3>
-
-              <p>
-                A fictional restaurant website concept inspired by
-                Hyderabad's rich food culture. Designed to bring
-                traditional flavours into a modern digital experience.
-              </p>
-
-              <div className="project-tech">
-                <span>React</span>
-                <span>TypeScript</span>
-                <span>Responsive Design</span>
-                <span>CSS Animations</span>
+                <a
+                  href="https://deccan-bites.s-saipushkal.workers.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-link"
+                >
+                  View live website
+                  <ArrowUpRight size={18} />
+                </a>
               </div>
 
-              <a
-                href="https://deccan-bites.s-saipushkal.workers.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link"
-              >
-                Explore live project
-                <ArrowUpRight size={18} />
-              </a>
+              <span className="project-category">
+                DEMO CONCEPT
+              </span>
+            </div>
+          </article>
+
+          {/* PROJECT 02 */}
+          <article className="project-card">
+            <div className="project-preview cafe-project-preview">
+              <div className="project-browser">
+                <div className="browser-dots">
+                  <i></i><i></i><i></i>
+                </div>
+                <span>VELTRIX — UPCOMING CONCEPT</span>
+              </div>
+
+              <div className="cafe-preview">
+                <span>THE ART OF SLOW LIVING</span>
+
+                <h3>
+                  Coffee.
+                  <br />
+                  Conversations.
+                  <br />
+                  Connection.
+                </h3>
+
+                <p>A NEW DIGITAL EXPERIENCE IS BREWING.</p>
+
+                <div className="cafe-decoration">
+                  <Sparkles size={25} />
+                </div>
+              </div>
             </div>
 
-            <span className="project-category">
-              WEB DESIGN · DEMO CONCEPT
-            </span>
-          </div>
+            <div className="project-info">
+              <div className="project-details">
+                <span className="section-label">
+                  02 / UPCOMING PROJECT
+                </span>
+
+                <h3>Premium Café</h3>
+
+                <p>
+                  An upcoming fictional café website concept,
+                  planned around elegant design, beautiful
+                  presentation and a welcoming digital experience.
+                </p>
+
+                <div className="project-tech">
+                  <span>Web Design</span>
+                  <span>Brand Experience</span>
+                  <span>Responsive Design</span>
+                </div>
+              </div>
+
+              <span className="project-category">
+                COMING SOON
+              </span>
+            </div>
+          </article>
+
         </div>
       </section>
+
 
       {/* ABOUT */}
       <section className="about-section section" id="about">
