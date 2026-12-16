@@ -364,7 +364,7 @@ function App() {
         </a>
 
         <span className="contact-note">
-          DEMO EMAIL — REPLACE BEFORE LAUNCH
+          
         </span>
       </section>
 
