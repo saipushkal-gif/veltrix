@@ -925,3 +925,472 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* VELTRIX — Pricing packages */
+
+.pricing-section {
+  border-top: 1px solid var(--border);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.pricing-card {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #14131d 0%, #0f0e15 100%);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(167,139,250,.48);
+  box-shadow: 0 18px 55px rgba(0,0,0,.25);
+}
+
+.pricing-card-featured {
+  border-color: rgba(167,139,250,.55);
+  box-shadow: 0 0 40px rgba(167,139,250,.08);
+}
+
+.pricing-recommended {
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  right: 15px;
+  padding: 7px 10px;
+  color: #160f25;
+  background: var(--purple);
+  border-radius: 30px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.package-visual {
+  min-height: 220px;
+  padding: 17px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.package-visual-starter {
+  background: radial-gradient(ellipse at 50% 100%, #383052, #171522 72%);
+}
+
+.package-visual-business {
+  background: radial-gradient(ellipse at 50% 100%, #263b48, #111b25 72%);
+}
+
+.package-visual-premium {
+  background: radial-gradient(ellipse at 50% 100%, #503b30, #1c1717 72%);
+}
+
+.mock-browser {
+  height: 19px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,.55);
+  font-size: 7px;
+  letter-spacing: 1.1px;
+}
+
+.mock-browser-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.mock-browser-dots i {
+  width: 5px;
+  height: 5px;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+}
+
+.mock-site {
+  width: 88%;
+  max-width: 330px;
+  height: 165px;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 5px;
+  box-shadow: 0 14px 35px rgba(0,0,0,.28);
+}
+
+.mock-site-starter {
+  padding: 11px 13px;
+  color: #f3efff;
+  background: #252137;
+}
+
+.mock-starter-nav {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 6px;
+}
+
+.mock-starter-nav b {
+  margin-right: auto;
+  color: #d8caff;
+  letter-spacing: .8px;
+}
+
+.mock-starter-nav span {
+  width: 17px;
+  height: 3px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.35);
+}
+
+.mock-starter-hero {
+  min-height: 108px;
+  padding: 17px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: linear-gradient(110deg, rgba(167,139,250,.18), transparent 75%);
+}
+
+.mock-starter-hero i,
+.mock-business-hero i,
+.mock-premium-hero i {
+  color: #c6b5ff;
+  font-size: 6px;
+  font-style: normal;
+  letter-spacing: 1.2px;
+}
+
+.mock-starter-hero b {
+  margin-top: 7px;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.mock-starter-hero > span,
+.mock-business-hero > div:first-child > span {
+  width: 45px;
+  height: 4px;
+  margin-top: 9px;
+  border-radius: 5px;
+  background: #a78bfa;
+}
+
+.mock-starter-hero em {
+  margin-top: 7px;
+  color: #e1d8ff;
+  font-size: 5px;
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
+.mock-starter-footer {
+  display: flex;
+  gap: 6px;
+}
+
+.mock-starter-footer span {
+  height: 13px;
+  flex: 1;
+  border-radius: 2px;
+  background: rgba(255,255,255,.08);
+}
+
+.mock-site-business {
+  padding: 10px;
+  color: #f1f7fa;
+  background: #172832;
+}
+
+.mock-business-nav,
+.mock-premium-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 5px;
+}
+
+.mock-business-nav b,
+.mock-premium-nav b {
+  margin-right: auto;
+  letter-spacing: .8px;
+}
+
+.mock-business-nav span,
+.mock-premium-nav span {
+  color: rgba(255,255,255,.55);
+}
+
+.mock-business-hero {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: 8px;
+  align-items: center;
+  min-height: 91px;
+  padding: 10px 4px;
+}
+
+.mock-business-hero i {
+  color: #9fd4d5;
+  font-size: 5px;
+}
+
+.mock-business-hero b {
+  display: block;
+  margin-top: 6px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.mock-business-hero > div:first-child > span {
+  width: 35px;
+  height: 3px;
+  background: #75b9bd;
+}
+
+.mock-business-image {
+  height: 65px;
+  padding: 6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #557d7e, #263e4b 60%, #182831);
+}
+
+.mock-business-image i {
+  flex: 1;
+  height: 35%;
+  border-radius: 2px 2px 0 0;
+  background: rgba(224,244,236,.28);
+}
+
+.mock-business-image i:nth-child(2) {
+  height: 65%;
+}
+
+.mock-business-image i:nth-child(3) {
+  height: 48%;
+}
+
+.mock-business-cards {
+  display: flex;
+  gap: 5px;
+}
+
+.mock-business-cards i {
+  height: 20px;
+  flex: 1;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 2px;
+  background: rgba(255,255,255,.06);
+}
+
+.mock-site-premium {
+  padding: 10px;
+  color: #fff4e9;
+  background: #29201d;
+}
+
+.mock-premium-nav {
+  color: #e8d4bd;
+}
+
+.mock-premium-hero {
+  min-height: 83px;
+  padding: 12px 5px 7px;
+  background: linear-gradient(100deg, rgba(190,139,91,.2), transparent 85%);
+}
+
+.mock-premium-hero i {
+  color: #d9b58d;
+  font-size: 5px;
+}
+
+.mock-premium-hero b {
+  display: block;
+  margin-top: 6px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.mock-premium-gallery {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 5px;
+}
+
+.mock-premium-gallery i {
+  height: 35px;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #b58b65, #594033);
+}
+
+.mock-premium-gallery i:nth-child(2) {
+  background: linear-gradient(145deg, #8d7664, #39312d);
+}
+
+.mock-premium-gallery i:nth-child(3) {
+  background: linear-gradient(145deg, #c3a17c, #594637);
+}
+
+.pricing-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.package-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pricing-card-content h3 {
+  margin-top: 7px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+}
+
+.package-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.package-price strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  letter-spacing: -1.5px;
+}
+
+.package-price span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.package-divider {
+  height: 1px;
+  margin: 21px 0;
+  background: var(--border);
+}
+
+.package-features {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0 0 25px;
+  padding: 0;
+  list-style: none;
+}
+
+.package-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #d1cedb;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.package-features li svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--purple);
+}
+
+.package-button {
+  min-height: 46px;
+  margin-top: auto;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #100b1c;
+  background: var(--purple);
+  border: 1px solid var(--purple);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.package-button:hover {
+  transform: translateY(-2px);
+  background: #b9a4ff;
+  box-shadow: 0 9px 25px rgba(167,139,250,.18);
+}
+
+.pricing-disclaimer {
+  max-width: 850px;
+  margin: 25px auto 0;
+  color: #858194;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+#services,
+#pricing,
+#work,
+#about,
+#contact {
+  scroll-margin-top: 25px;
+}
+
+@media (max-width: 950px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 9px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 650px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-card:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .package-visual {
+    min-height: 210px;
+  }
+
+  .pricing-card-content {
+    padding: 23px;
+  }
+
+  .pricing-disclaimer {
+    text-align: left;
+  }
+}

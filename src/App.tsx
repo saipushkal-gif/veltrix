@@ -1,4 +1,3 @@
-
 import {
   ArrowUpRight,
   Menu,
@@ -11,6 +10,7 @@ import {
   Monitor,
   Smartphone,
   ExternalLink,
+  Check,
 } from 'lucide-react'
 import { useState } from 'react'
 import './App.css'
@@ -39,10 +39,60 @@ const services = [
   },
 ]
 
+const packages = [
+  {
+    name: 'Starter',
+    price: '₹2,999',
+    label: 'A strong first impression',
+    visual: 'starter',
+    features: [
+      'One-page website',
+      'Up to 4 content sections',
+      'Mobile-friendly layout',
+      'Contact details or enquiry link',
+      'Basic on-page SEO setup',
+    ],
+  },
+  {
+    name: 'Business',
+    price: '₹4,999',
+    label: 'For growing businesses',
+    visual: 'business',
+    recommended: true,
+    features: [
+      'Up to 5 website pages',
+      'Custom modern design',
+      'Mobile-friendly layout',
+      'Contact or enquiry form',
+      'Map or location section',
+      'Basic on-page SEO setup',
+    ],
+  },
+  {
+    name: 'Premium',
+    price: '₹7,999',
+    label: 'A richer digital experience',
+    visual: 'premium',
+    features: [
+      'Up to 8 website pages',
+      'Premium custom design',
+      'Mobile-friendly layout',
+      'Gallery or menu showcase',
+      'Enhanced visual animations',
+      'More detailed SEO setup',
+    ],
+  },
+]
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
+
+  const getEnquiryLink = (packageName: string) =>
+    `mailto:s.saipushkal@gmail.com?subject=${encodeURIComponent(
+      `VELTRIX ${packageName} package enquiry`,
+    )}`
 
   return (
     <main>
@@ -63,6 +113,7 @@ function App() {
 
         <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
           <a href="#services" onClick={closeMenu}>Services</a>
+          <a href="#pricing" onClick={closeMenu}>Pricing</a>
           <a href="#work" onClick={closeMenu}>Our Work</a>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#contact" className="nav-cta" onClick={closeMenu}>
@@ -171,7 +222,134 @@ function App() {
         </div>
       </section>
 
-      
+      {/* PRICING */}
+      <section className="pricing-section section" id="pricing">
+        <div className="section-heading">
+          <div>
+            <span className="section-label">CLEAR, SIMPLE PACKAGES</span>
+            <h2>Choose your <span>starting point.</span></h2>
+          </div>
+
+          <p>
+            Practical website packages for businesses at different stages.
+            Every project is discussed and scoped before work begins.
+          </p>
+        </div>
+
+        <div className="pricing-grid">
+          {packages.map((plan) => (
+            <article
+              className={`pricing-card ${plan.recommended ? 'pricing-card-featured' : ''}`}
+              key={plan.name}
+            >
+              {plan.recommended && (
+                <span className="pricing-recommended">RECOMMENDED</span>
+              )}
+
+              <div className={`package-visual package-visual-${plan.visual}`} aria-hidden="true">
+                <div className="mock-browser">
+                  <div className="mock-browser-dots">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <span>WEBSITE PREVIEW</span>
+                </div>
+
+                {plan.visual === 'starter' && (
+                  <div className="mock-site mock-site-starter">
+                    <div className="mock-starter-nav">
+                      <b>YOUR BRAND</b>
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div className="mock-starter-hero">
+                      <i>WELCOME</i>
+                      <b>Make a great<br />first impression.</b>
+                      <span></span>
+                      <em>EXPLORE</em>
+                    </div>
+                    <div className="mock-starter-footer">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                )}
+
+                {plan.visual === 'business' && (
+                  <div className="mock-site mock-site-business">
+                    <div className="mock-business-nav">
+                      <b>BUSINESS</b>
+                      <span>HOME</span><span>ABOUT</span><span>CONTACT</span>
+                    </div>
+                    <div className="mock-business-hero">
+                      <div>
+                        <i>BUILT AROUND YOU</i>
+                        <b>Grow your<br />business online.</b>
+                        <span></span>
+                      </div>
+                      <div className="mock-business-image">
+                        <i></i><i></i><i></i>
+                      </div>
+                    </div>
+                    <div className="mock-business-cards">
+                      <i></i><i></i><i></i>
+                    </div>
+                  </div>
+                )}
+
+                {plan.visual === 'premium' && (
+                  <div className="mock-site mock-site-premium">
+                    <div className="mock-premium-nav">
+                      <b>STUDIO / BRAND</b>
+                      <span>MENU</span>
+                    </div>
+                    <div className="mock-premium-hero">
+                      <i>CURATED EXPERIENCES</i>
+                      <b>Designed to<br />stand apart.</b>
+                    </div>
+                    <div className="mock-premium-gallery">
+                      <i></i><i></i><i></i>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="pricing-card-content">
+                <span className="package-label">{plan.label}</span>
+                <h3>{plan.name}</h3>
+                <div className="package-price">
+                  <strong>{plan.price}</strong>
+                  <span>starting price</span>
+                </div>
+
+                <div className="package-divider"></div>
+
+                <ul className="package-features">
+                  {plan.features.map((feature) => (
+                    <li key={feature}>
+                      <Check size={16} />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  className="package-button"
+                  href={getEnquiryLink(plan.name)}
+                >
+                  Enquire about {plan.name}
+                  <ArrowUpRight size={17} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="pricing-disclaimer">
+          Prices are starting estimates and may change with the agreed project
+          scope. Domain registration, paid hosting or third-party services,
+          online store/payment integrations and ongoing maintenance are not
+          included unless separately agreed.
+        </p>
+      </section>
+
       {/* PORTFOLIO */}
       <section className="work-section section" id="work">
         <div className="section-heading">
@@ -187,7 +365,6 @@ function App() {
         </div>
 
         <div className="project-grid">
-
           {/* PROJECT 01 */}
           <article className="project-card">
             <div className="project-preview">
@@ -315,10 +492,8 @@ function App() {
               </span>
             </div>
           </article>
-
         </div>
       </section>
-
 
       {/* ABOUT */}
       <section className="about-section section" id="about">
@@ -360,11 +535,11 @@ function App() {
         <p>Have an idea? We'd love to hear about it.</p>
 
         <a href="mailto:s.saipushkal@gmail.com">
-        s.saipushkal@gmail.com
+          s.saipushkal@gmail.com
         </a>
 
         <span className="contact-note">
-          
+          Tell us what you have in mind and we'll take it from there.
         </span>
       </section>
 
