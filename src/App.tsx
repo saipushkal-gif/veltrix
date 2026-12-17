@@ -1,3 +1,4 @@
+
 import {
   ArrowUpRight,
   Menu,
@@ -89,10 +90,25 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false)
 
-  const getEnquiryLink = (packageName: string) =>
-    `mailto:s.saipushkal@gmail.com?subject=${encodeURIComponent(
-      `VELTRIX ${packageName} package enquiry`,
-    )}`
+  // Pre-filled email enquiry for all three packages
+  const getEnquiryLink = (packageName: string) => {
+    const subject = `VELTRIX ${packageName} package enquiry`
+
+    const body = `Hello VELTRIX Team,
+
+I'm interested in your ${packageName} package.
+
+My name:
+My business name:
+My business type:
+My website requirements:
+
+Please contact me to discuss the next steps.
+
+Thank you!`
+
+    return `mailto:s.saipushkal@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
   return (
     <main>
